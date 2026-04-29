@@ -3,14 +3,53 @@ import { useState, useEffect, useRef } from "react";
 const NAV_LINKS = ["About", "Skills", "Projects", "Contact"];
 
 const SKILLS = [
-  { category: "Frontend", icon: "◈", color: "#00d4ff", items: ["HTML5 & CSS3", "JavaScript (ES6+)", "React.js", "Bootstrap"] },
-  { category: "Backend", icon: "⬡", color: "#7c3aed", items: ["Node.js & Express.js", "Java (Servlets, JSP)", "REST API Design"] },
-  { category: "Databases", icon: "◉", color: "#10b981", items: ["MongoDB", "MySQL", "PostgreSQL"] },
-  { category: "Tools", icon: "⚙", color: "#f59e0b", items: ["Git & GitHub", "Docker Desktop", "VS Code"] },
-  { category: "Core Subjects", icon: "◈", color: "#19c480", items: ["Operating System", "DSA", "Linux"] }
+  {
+    category: "Programming & Scripting",
+    icon: "◈",
+    color: "#00d4ff",
+    items: ["C", "C++", "JavaScript", "TypeScript", "Basic Python"]
+  },
+  {
+    category: "Frontend & Backend",
+    icon: "⬡",
+    color: "#7c3aed",
+    items: ["React.js", "Node.js", "Express.js", "Java Servlets", "Tailwind CSS", "Bootstrap"]
+  },
+  {
+    category: "DevOps & Cloud",
+    icon: "⚙",
+    color: "#f59e0b",
+    items: ["Docker", "Docker Compose", "Jenkins (CI/CD)", "Git", "Nginx", "Linux"]
+  },
+  {
+    category: "Databases",
+    icon: "◉",
+    color: "#10b981",
+    items: ["MYSQL", "MongoDB"]
+  },
+  {
+    category: "Tools & Platforms",
+    icon: "⬢",
+    color: "#6366f1",
+    items: ["VS Code", "WSL", "Postman", "Docker", "Jenkins"]
+  },
+  {
+    category: "Core Subjects",
+    icon: "◈",
+    color: "#19c480",
+    items: ["DBMS", "Operating Systems (OS)", "Computer Networks (CN)", "DSA"]
+  },
+  {
+    category: "AI Tools",
+    icon: "✦",
+    color: "#ec4899",
+    items: ["GitHub Copilot", "Cursor", "Claude Code", "Vercel v0"]
+  }
 ];
 
 const FULLSTACK_PROJECTS = [
+
+  { title: "Multi-Service Application", desc: "Designed and implemented a multi-service containerized application including React frontend, Node.js API, MongoDB database, Redis cache, and Nginx reverse proxy..", tag: "Full Stack", color: "#03a5c9", icon: "✦" },
 
   { title: "TrialBliss", desc: "A full-stack rental marketplace built with Node.js and EJS templating.", url: "https://majorproject1-25lq.onrender.com/listings/", tag: "Full Stack", color: "#7c3aed", icon: "✦" },
   { title: "SnippetHub", desc: "A full-stack code snippet management platform built with React and Node.js.", url: "https://snippethub.tech/", tag: "Full Stack", color: "#00d4ff", icon: "{ }" },
@@ -180,7 +219,7 @@ function Hero({ dark }) {
             </div>
 
             <p style={{ maxWidth: 520, lineHeight: 1.85, fontSize: "clamp(0.88rem,2.2vw,1rem)", color: dark ? "rgba(255,255,255,0.55)" : "rgba(0,0,0,0.6)", marginBottom: "2rem", fontFamily: "'DM Sans',sans-serif", animation: "fadeUp 0.8s ease 0.5s both" }}>
-              Building robust and scalable web applications from concept to deployment. Turning ideas into reality through clean, efficient code.
+              Building and optimizing cloud-native systems with AWS, automating workflows through CI/CD pipelines, and ensuring high availability and performance.
             </p>
 
             <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap", animation: "fadeUp 0.8s ease 0.6s both" }}>
@@ -192,7 +231,7 @@ function Hero({ dark }) {
               >View Projects</button>
 
               <a
-                href="/resume.pdf"
+                href="/myresume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -248,7 +287,7 @@ function About({ dark }) {
           <Reveal delay={0.1} style={{ flex: 1, minWidth: "min(100%, 280px)" }}>
             <div style={{ padding: "2rem", borderRadius: 20, background: dark ? "linear-gradient(135deg,rgba(0,212,255,0.05),rgba(124,58,237,0.05))" : "linear-gradient(135deg,rgba(0,180,220,0.06),rgba(124,58,237,0.06))", border: `1px solid ${dark ? "rgba(0,212,255,0.12)" : "rgba(0,0,0,0.07)"}` }}>
               <p style={{ fontFamily: "'DM Sans',sans-serif", lineHeight: 1.9, fontSize: "clamp(0.9rem,2.2vw,1.05rem)", color: dark ? "rgba(255,255,255,0.72)" : "rgba(0,0,0,0.65)", margin: 0 }}>
-                I'm a passionate engineer with a keen eye for creating <strong style={{ color: "#00d4ff" }}>elegant and effective solutions</strong>. With a strong foundation in both front-end and back-end development, I strive to build applications that make a difference. My journey has equipped me with a diverse skill set and a <strong style={{ color: "#7c3aed" }}>problem-solving mindset</strong> — which helps me both professionally and personally. I'm constantly learning and adapting to deliver the best possible products.
+                I am a passionate DevOps engineer with hands-on experience in AWS cloud services, CI/CD pipelines, and automation. With a strong foundation in cloud infrastructure and deployment strategies, I focus on building reliable, scalable, and efficient systems that deliver <strong style={{ color: "#00d4ff" }}>elegant and effective solutions</strong>. My experience, including my internship at Amazon, has strengthened my <strong style={{ color: "#7c3aed" }}>problem-solving mindset</strong> and ability to optimize workflows. I continuously learn and adapt to deliver high-quality, production-ready solutions.
               </p>
             </div>
           </Reveal>
@@ -399,7 +438,7 @@ function Contact({ dark }) {
                 <button onClick={send} style={{ flex: 1, minWidth: 120, background: sent ? "linear-gradient(135deg,#10b981,#059669)" : "linear-gradient(135deg,#00d4ff,#0099bb)", color: "#000", padding: "0.85rem", borderRadius: 12, border: "none", fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "0.92rem", cursor: "pointer", transition: "background 0.4s", boxShadow: "0 4px 22px rgba(0,212,255,0.28)" }}>
                   {sent ? "✓ Message Sent!" : "Send Message"}
                 </button>
-                <a href="/resume.pdf" target="_blank" rel="noopener noreferrer"
+                <a href="/myresume.pdf" target="_blank" rel="noopener noreferrer"
                   style={{ flex: 1, minWidth: 120, border: `1.5px solid ${dark ? "rgba(0,212,255,0.35)" : "rgba(0,0,0,0.15)"}`, color: dark ? "#00d4ff" : "#333", padding: "0.85rem", borderRadius: 12, textDecoration: "none", fontFamily: "'Syne',sans-serif", fontWeight: 700, fontSize: "0.92rem", textAlign: "center", cursor: "pointer", transition: "background 0.2s", display: "block" }}
                   onMouseEnter={e => e.currentTarget.style.background = dark ? "rgba(0,212,255,0.08)" : "rgba(0,0,0,0.04)"}
                   onMouseLeave={e => e.currentTarget.style.background = ""}
